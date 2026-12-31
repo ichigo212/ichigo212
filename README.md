@@ -1,50 +1,47 @@
 <p align="center">
-  <img src="banner.svg" width="100%" alt="StarChaser">
+  <img src="assets/night-shift.webp" alt="A shooting star over a mountain radio observatory at night" width="100%">
 </p>
+
+<h1 align="center">StarChaser</h1>
+
+<p align="center"><strong>I make tools for creators and send patches upstream.</strong><br>
+Field notes from the night shift.</p>
 
 <p align="center">
-  <b>YouTube research tools · reverse engineering · automation</b><br>
-  <sub>ships at night, fixes it by morning</sub>
+  <a href="#on-the-bench">On the bench</a> ·
+  <a href="#projects">Projects</a> ·
+  <a href="PULL_REQUESTS.md">Pull request archive</a>
 </p>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,react,threejs,fastapi,nodejs,sqlite,tailwind&theme=dark" alt="Python, TypeScript, React, Three.js, FastAPI, Node.js, SQLite, Tailwind">
-</p>
+## On the bench
 
----
+My current public work is in the **WinGet tooling ecosystem**. In [Komac](https://github.com/russellbanks/Komac), I've been working on portable archive manifest support and documenting non-interactive updates in GitHub Actions. In [winget-types](https://github.com/russellbanks/winget-types), I've proposed making architecture detection prefer explicit aliases over a generic `win32` marker in installer filenames.
 
-<h3 align="center">Building</h3>
+## Projects
 
-<p align="center">
-  <a href="https://github.com/ichigo212/nichescope"><img src="https://raw.githubusercontent.com/ichigo212/nichescope/main/docs/images/mesh.jpg" width="720" alt="Nichescope"></a>
-</p>
+| Project | What it does |
+| --- | --- |
+| [Nichescope](https://github.com/ichigo212/nichescope) | Maps related YouTube channels, finds breakout videos, and connects topic ideas to the videos behind them. |
+| [AutoBuy](https://github.com/ichigo212/autobuy-bot) | Runs a Discord storefront with GCash top-ups, delivery, coupons, and sales analytics. |
 
-<p align="center">
-  <a href="https://github.com/ichigo212/nichescope"><b>Nichescope</b></a>: maps the channels around a YouTube channel,<br>
-  spots the videos breaking out among them and suggests topics backed by them.
-</p>
+## Flight log
 
----
+The latest public pull requests I’ve opened, with their current status.
 
-<h3 align="center">My channels</h3>
+<!-- pull-requests:start -->
 
-<p align="center">Manhwa recaps on YouTube. Subscribe if you like the stories.</p>
+| Opened (UTC) | Pull request | Status |
+| --- | --- | --- |
+| 2026-12-31 | [fix(architecture): prefer explicit aliases over win32](https://github.com/russellbanks/winget-types/pull/106) <br><sub>russellbanks/winget-types #106</sub> | Open |
+| 2026-12-31 | [feat(new): support ArchiveBinariesDependOnPath](https://github.com/russellbanks/Komac/pull/2040) <br><sub>russellbanks/Komac #2040</sub> | Open |
+| 2026-12-31 | [Document non-interactive Komac updates in GitHub Actions](https://github.com/russellbanks/Komac/pull/2039) <br><sub>russellbanks/Komac #2039</sub> | Open |
 
-<p align="center">
-  <a href="https://www.youtube.com/@BlazeManhwa1?sub_confirmation=1"><img src="https://img.shields.io/badge/Blaze%20Manhwa-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1e1f22" alt="Subscribe to Blaze Manhwa"></a>
-  <a href="https://www.youtube.com/@SenpaiRecaps2?sub_confirmation=1"><img src="https://img.shields.io/badge/Senpai%20Recaps-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1e1f22" alt="Subscribe to Senpai Recaps"></a>
-  <a href="https://www.youtube.com/@ManhaveraRecaps?sub_confirmation=1"><img src="https://img.shields.io/badge/Manhavera%20Recaps-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1e1f22" alt="Subscribe to Manhavera Recaps"></a>
-</p>
+<!-- pull-requests:end -->
 
----
+[Full public PR archive](PULL_REQUESTS.md) · [Live GitHub search](https://github.com/search?q=author%3Aichigo212+is%3Apr+is%3Apublic+sort%3Acreated-desc&type=pullrequests)
 
-<p align="center">
-  [&nbsp;
-  <img src="https://img.shields.io/badge/Discord-sc0341-5865F2?style=flat-square&logo=discord&logoColor=white&labelColor=1e1f22" alt="Discord sc0341">
-  <a href="https://t.me/albertwsker2"><img src="https://img.shields.io/badge/Telegram-@albertwsker2-26A5E4?style=flat-square&logo=telegram&logoColor=white&labelColor=1e1f22" alt="Telegram @albertwsker2"></a>
-  &nbsp;]
-</p>
+## After hours
 
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ichigo212&label=Profile%20views&color=a48bff&style=flat-square" alt="Profile views">
-</p>
+I make manhwa recaps on [Blaze Manhwa](https://www.youtube.com/@BlazeManhwa1), [Senpai Recaps](https://www.youtube.com/@SenpaiRecaps2), and [Manhavera Recaps](https://www.youtube.com/@ManhaveraRecaps).
+
+Find me on [Telegram](https://t.me/albertwsker2) or Discord as **sc0341**.
