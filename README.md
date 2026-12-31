@@ -17,7 +17,15 @@ Field notes from the night shift.</p>
 
 <!-- bench:start -->
 
-My current public work is in the **WinGet tooling ecosystem**. In [Komac](https://github.com/russellbanks/Komac), I've been working on portable archive manifest support and documenting non-interactive updates in GitHub Actions. In [winget-types](https://github.com/russellbanks/winget-types), I've proposed making architecture detection prefer explicit aliases over a generic `win32` marker in installer filenames.
+Recent public work from the last 30 days.
+
+- **[russellbanks/winget-types](https://github.com/russellbanks/winget-types)**
+  - [fix(architecture): prefer explicit aliases over win32](https://github.com/russellbanks/winget-types/pull/106) · PR #106 · Open
+- **[ichigo212/nichescope](https://github.com/ichigo212/nichescope)**
+  - [Add a key-free sample report](https://github.com/ichigo212/nichescope/commit/c9b9d8260f9afb79a9d9a4ddab019d86e2acb37f) · Commit
+- **[russellbanks/Komac](https://github.com/russellbanks/Komac)**
+  - [feat(new): support ArchiveBinariesDependOnPath](https://github.com/russellbanks/Komac/pull/2040) · PR #2040 · Open
+  - [Document non-interactive Komac updates in GitHub Actions](https://github.com/russellbanks/Komac/pull/2039) · PR #2039 · Open
 
 <!-- bench:end -->
 
