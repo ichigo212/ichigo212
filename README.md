@@ -15,7 +15,11 @@ Field notes from the night shift.</p>
 
 ## On the bench
 
+<!-- bench:start -->
+
 My current public work is in the **WinGet tooling ecosystem**. In [Komac](https://github.com/russellbanks/Komac), I've been working on portable archive manifest support and documenting non-interactive updates in GitHub Actions. In [winget-types](https://github.com/russellbanks/winget-types), I've proposed making architecture detection prefer explicit aliases over a generic `win32` marker in installer filenames.
+
+<!-- bench:end -->
 
 ## Projects
 
