@@ -65,9 +65,9 @@ def tile(x, y, count):
     return svg
 
 
-def render_dashboard(today, repositories, pull_requests, commits, languages):
+def render_dashboard(today, repositories, pull_requests, commit_timestamps, languages):
     start = first_activity_day(today)
-    events = [commit.time.astimezone(timezone.utc).date() for commit in commits]
+    events = [utc_day(timestamp) for timestamp in commit_timestamps]
     events.extend(utc_day(item["created_at"]) for item in pull_requests)
     days = Counter(day for day in events if start <= day <= today)
     current, longest = streaks(days, today)
