@@ -52,8 +52,4 @@ The latest public pull requests I’ve opened, with their current status.
 
 [Full public PR archive](PULL_REQUESTS.md) · [Live GitHub search](https://github.com/search?q=author%3Aichigo212+is%3Apr+is%3Apublic+sort%3Acreated-desc&type=pullrequests)
 
-## After hours
-
-I make manhwa recaps on [Blaze Manhwa](https://www.youtube.com/@BlazeManhwa1), [Senpai Recaps](https://www.youtube.com/@SenpaiRecaps2), and [Manhavera Recaps](https://www.youtube.com/@ManhaveraRecaps).
-
 Find me on [Telegram](https://t.me/albertwsker2) or Discord as **sc0341**.
