@@ -23,7 +23,7 @@ jobs:
         run: python3 scripts/sync_pull_requests.py
       - name: Publish updated profile
         run: |
-          git add README.md PULL_REQUESTS.md
+          git add README.md PULL_REQUESTS.md assets/github-dashboard.svg
           if git diff --cached --quiet; then
             exit 0
           fi

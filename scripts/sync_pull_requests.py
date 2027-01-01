@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from html import escape
@@ -9,6 +10,8 @@ from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
+
+from profile_dashboard import first_activity_day, render_dashboard
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,23 +37,23 @@ class Activity:
     label: str
 
 
-def search(resource, query, sort, page=1):
-    params = urlencode({
-        "q": query,
-        "sort": sort,
-        "order": "desc",
-        "per_page": PAGE_SIZE,
-        "page": page,
-    })
+def github_json(path, **params):
+    query = urlencode(params)
     request = Request(
-        f"https://api.github.com/search/{resource}?{params}",
+        f"https://api.github.com/{path}" + (f"?{query}" if query else ""),
         headers={
             "Accept": "application/vnd.github+json",
             "User-Agent": f"{AUTHOR}-public-profile",
         },
     )
     with urlopen(request, timeout=30) as response:
-        result = json.load(response)
+        return json.load(response)
+
+
+def search(resource, query, sort, page=1):
+    result = github_json(
+        f"search/{resource}", q=query, sort=sort, order="desc", per_page=PAGE_SIZE, page=page
+    )
     if result["incomplete_results"]:
         raise RuntimeError(f"GitHub returned incomplete {resource} search results.")
     return result
@@ -99,8 +102,12 @@ def recent_commits(since):
         f"committer-date:>={since:%Y-%m-%dT%H:%M:%SZ}"
     )
     result = search("commits", query, "committer-date")
+    count = min(result["total_count"], SEARCH_LIMIT)
+    items = result["items"]
+    for page in range(2, (count + PAGE_SIZE - 1) // PAGE_SIZE + 1):
+        items.extend(search("commits", query, "committer-date", page)["items"])
     activities = []
-    for item in result["items"]:
+    for item in items:
         repo = item["repository"]
         if repo["private"] is not False or repo["fork"] or repo["full_name"] == PROFILE_REPO:
             continue
@@ -115,10 +122,25 @@ def recent_commits(since):
     return activities
 
 
-def bench(items, today):
+def public_projects():
+    repositories = []
+    for page in range(1, SEARCH_LIMIT // PAGE_SIZE + 1):
+        batch = github_json(f"users/{AUTHOR}/repos", type="owner", per_page=PAGE_SIZE, page=page)
+        repositories.extend(repo for repo in batch if repo["private"] is False)
+        if len(batch) < PAGE_SIZE:
+            break
+
+    languages = Counter()
+    for repo in repositories:
+        if not repo["fork"] and repo["full_name"] != PROFILE_REPO:
+            languages.update(github_json(f"repos/{repo['full_name']}/languages"))
+    return repositories, languages
+
+
+def bench(items, commits, today):
     first_day = today - timedelta(days=BENCH_DAYS - 1)
     since = datetime.combine(first_day, datetime.min.time(), tzinfo=timezone.utc)
-    activities = recent_commits(since)
+    activities = [commit for commit in commits if commit.time >= since]
     for item in items:
         state = status(item)
         if state == "Closed":
@@ -208,13 +230,18 @@ def main():
         key=lambda item: (item["created_at"], item["id"]),
         reverse=True,
     )
+    since = datetime.combine(first_activity_day(today), datetime.min.time(), tzinfo=timezone.utc)
+    commits = recent_commits(since)
+    repositories, languages = public_projects()
     readme = ROOT / "README.md"
     recent = table(items[:RECENT_LIMIT]) if items else "No public pull requests found."
     profile = replace_section(readme.read_text(encoding="utf-8"), "pull-requests", recent)
-    profile = replace_section(profile, "bench", bench(items, today))
+    profile = replace_section(profile, "bench", bench(items, commits, today))
     full_archive = archive(items, today)
+    dashboard = render_dashboard(today, repositories, items, commits, languages)
     readme.write_text(profile, encoding="utf-8", newline="\n")
     (ROOT / "PULL_REQUESTS.md").write_text(full_archive, encoding="utf-8", newline="\n")
+    (ROOT / "assets" / "github-dashboard.svg").write_text(dashboard, encoding="utf-8", newline="\n")
     print(f"Indexed {len(items)} public pull requests.")
 
 
